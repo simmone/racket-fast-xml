@@ -35,16 +35,10 @@
 (define MAX_DEC_LENGTH 6) 
 
 (define (from-entity-chars str)
-
-;  (printf "str:[~a]\n" str)
-
   (let loop ([chars (string->list str)]
              [state 'SEARCH]
              [cache_char_list '()]
              [result_char_list '()])
-
-;    (printf "state:[~a], cache:[~a], result:[~a]\n" state cache_char_list result_char_list)
-
     (if (or
          (eq? state 'CHAR_PATTERN_END)
          (eq? state 'DEC_PATTERN_END)
